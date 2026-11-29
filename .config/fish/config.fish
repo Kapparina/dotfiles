@@ -9,10 +9,16 @@ alias ls="eza"
 alias ll="eza -lah --icons"
 alias lt="eza --tree"
 
-if status is-interactive
-    # Commands to run in interactive sessions can go here
 
-    # Colorize man pages.
+if status is-interactive
+    set -gx BAT_THEME_LIGHT "Catppuccin Latte"
+    set -gx BAT_THEME_DARK "Catppuccin Mocha"
+    set -gx GLOW_THEME_LIGHT "$HOME/.config/glow/themes/catppuccin-latte.json"
+    set -gx GLOW_THEME_DARK "$HOME/.config/glow/themes/catppuccin-mocha.json"
+
+    functions -e themeswap
+
+    # Colorise man pages.
     set -q LESS_TERMCAP_mb; or set -gx LESS_TERMCAP_mb (set_color -o blue)
     set -q LESS_TERMCAP_md; or set -gx LESS_TERMCAP_md (set_color -o cyan)
     set -q LESS_TERMCAP_me; or set -gx LESS_TERMCAP_me (set_color normal)
@@ -29,19 +35,19 @@ if status is-interactive
     source "$__fish_config_dir/functions/themeswap.fish"
     switch (uname -s)
         case Darwin
-            if defaults read -g AppleInterfaceStyle >/dev/null 2>&1
-                set -Ux BAT_THEME "$BAT_THEME_DARK"
+            set -l appearance (defaults read -g AppleInterfaceStyle 2>/dev/null)
+
+            if test "$appearance" = Dark
+                set -gx BAT_THEME "$BAT_THEME_DARK"
             else
-                set -Ux BAT_THEME "$BAT_THEME_LIGHT"
+                set -gx BAT_THEME "$BAT_THEME_LIGHT"
             end
 
         case Linux
-            if command -q gsettings; and test (gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null) = "'prefer-light'"
-                set -Ux BAT_THEME "$BAT_THEME_LIGHT"
-            else
-                set -Ux BAT_THEME "$BAT_THEME_DARK"
-            end
+            set -gx BAT_THEME "$BAT_THEME_DARK"
     end
+
+    source "$__fish_config_dir/functions/themeswap.fish"
     themeswap
 end
 

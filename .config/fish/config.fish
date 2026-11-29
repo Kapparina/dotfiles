@@ -3,7 +3,7 @@ set -g fish_greeting
 # Variables
 set -q PAGER; or set -gx PAGER "less"
 set -q EDITOR; or set -gx EDITOR "nvim"
-set -gx YAZI_CONFIG_HOME "~/.config/yazi"
+set -gx YAZI_CONFIG_HOME "$HOME/.config/yazi"
 
 alias bat="batcat"
 alias ls="eza"

@@ -5,6 +5,7 @@ $env:YAZI_CONFIG_HOME = "$HOME\.config\yazi"
 $env:XDG_CONFIG_HOME = "$HOME\.config"
 $env:BAT_THEME_LIGHT = "Catppuccin Latte"
 $env:BAT_THEME_DARK = "Catppuccin Mocha"
+$env:GLOW_STYLE_DIR = "$HOME/.config/glow/themes"
 $documentsPath = [Environment]::GetFolderPath("MyDocuments")
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
 
@@ -127,56 +128,59 @@ $IsLightMode = (Get-ItemProperty `
     -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' `
     -Name AppsUseLightTheme).AppsUseLightTheme -eq 1
 
-$Flavor = if ($IsLightMode) {
-    $Catppuccin['Latte']
+if ($IsLightMode) {
+    $Flavour = $Catppuccin['Latte']
+    $env:GLOW_STYLE = "$env:GLOW_STYLE_DIR/catppuccin-latte.json"
 } else {
-    $Catppuccin['Mocha']
+    $Flavour = $Catppuccin['Mocha']
+    $env:GLOW_STYLE = "$env:GLOW_STYLE_DIR/catppuccin-mocha.json"
 }
+
 function prompt {
-    $(if (Test-Path variable:/PSDebugContext) { "$($Flavor.Red.Foreground())[DBG]: " }
-            else { '' }) + "$($Flavor.Teal.Foreground())PS $($Flavor.Yellow.Foreground())" + $(Get-Location) +
-        "$($Flavor.Green.Foreground())" + $(if ($NestedPromptLevel -ge 1) { '>>' }) + '> ' + $($PSStyle.Reset)
+    $(if (Test-Path variable:/PSDebugContext) { "$($Flavour.Red.Foreground())[DBG]: " }
+            else { '' }) + "$($Flavour.Teal.Foreground())PS $($Flavour.Yellow.Foreground())" + $(Get-Location) +
+        "$($Flavour.Green.Foreground())" + $(if ($NestedPromptLevel -ge 1) { '>>' }) + '> ' + $($PSStyle.Reset)
 }
 
 # The following colors are used by PowerShell's formatting
 # Again PS 7.2+ only
-$PSStyle.Formatting.Debug = $Flavor.Sky.Foreground()
-$PSStyle.Formatting.Error = $Flavor.Red.Foreground()
-$PSStyle.Formatting.ErrorAccent = $Flavor.Blue.Foreground()
-$PSStyle.Formatting.FormatAccent = $Flavor.Teal.Foreground()
-$PSStyle.Formatting.TableHeader = $Flavor.Rosewater.Foreground()
-$PSStyle.Formatting.Verbose = $Flavor.Yellow.Foreground()
-$PSStyle.Formatting.Warning = $Flavor.Peach.Foreground()
-$PSStyle.FileInfo.Directory = $Flavor.Blue.Foreground() + $PSStyle.Bold
-$PSStyle.FileInfo.SymbolicLink = $Flavor.Teal.Foreground()
+$PSStyle.Formatting.Debug = $Flavour.Sky.Foreground()
+$PSStyle.Formatting.Error = $Flavour.Red.Foreground()
+$PSStyle.Formatting.ErrorAccent = $Flavour.Blue.Foreground()
+$PSStyle.Formatting.FormatAccent = $Flavour.Teal.Foreground()
+$PSStyle.Formatting.TableHeader = $Flavour.Rosewater.Foreground()
+$PSStyle.Formatting.Verbose = $Flavour.Yellow.Foreground()
+$PSStyle.Formatting.Warning = $Flavour.Peach.Foreground()
+$PSStyle.FileInfo.Directory = $Flavour.Blue.Foreground() + $PSStyle.Bold
+$PSStyle.FileInfo.SymbolicLink = $Flavour.Teal.Foreground()
 
 $Colors = @{
 # Largely based on the Code Editor style guide
 # Emphasis, ListPrediction and ListPredictionSelected are inspired by the Catppuccin fzf theme
     
 # Powershell colours
-        ContinuationPrompt     = $Flavor.Teal.Foreground()
-        Emphasis               = $Flavor.Red.Foreground()
-        Selection              = $Flavor.Surface0.Background()
+        ContinuationPrompt     = $Flavour.Teal.Foreground()
+        Emphasis               = $Flavour.Red.Foreground()
+        Selection              = $Flavour.Surface0.Background()
         
 # PSReadLine prediction colours
-        InlinePrediction       = $Flavor.Overlay0.Foreground()
-        ListPrediction         = $Flavor.Mauve.Foreground()
-        ListPredictionSelected = $Flavor.Surface0.Background()
+        InlinePrediction       = $Flavour.Overlay0.Foreground()
+        ListPrediction         = $Flavour.Mauve.Foreground()
+        ListPredictionSelected = $Flavour.Surface0.Background()
         
 # Syntax highlighting
-        Command                = $Flavor.Blue.Foreground()
-        Comment                = $Flavor.Overlay0.Foreground()
-        Default                = $Flavor.Text.Foreground()
-        Error                  = $Flavor.Red.Foreground()
-        Keyword                = $Flavor.Mauve.Foreground()
-        Member                 = $Flavor.Rosewater.Foreground()
-        Number                 = $Flavor.Peach.Foreground()
-        Operator               = $Flavor.Sky.Foreground()
-        Parameter              = $Flavor.Pink.Foreground()
-        String                 = $Flavor.Green.Foreground()
-        Type                   = $Flavor.Yellow.Foreground()
-        Variable               = $Flavor.Lavender.Foreground()
+        Command                = $Flavour.Blue.Foreground()
+        Comment                = $Flavour.Overlay0.Foreground()
+        Default                = $Flavour.Text.Foreground()
+        Error                  = $Flavour.Red.Foreground()
+        Keyword                = $Flavour.Mauve.Foreground()
+        Member                 = $Flavour.Rosewater.Foreground()
+        Number                 = $Flavour.Peach.Foreground()
+        Operator               = $Flavour.Sky.Foreground()
+        Parameter              = $Flavour.Pink.Foreground()
+        String                 = $Flavour.Green.Foreground()
+        Type                   = $Flavour.Yellow.Foreground()
+        Variable               = $Flavour.Lavender.Foreground()
 }
 
 # Set the colours
@@ -184,11 +188,11 @@ Set-PSReadLineOption -Colors $Colors
 
 # Modified from the official Catppuccin fzf configuration at: https://github.com/catppuccin/fzf/
 $ENV:FZF_DEFAULT_OPTS = @"
---color=bg+:$($Flavor.Surface0),bg:$($Flavor.Base),spinner:$($Flavor.Rosewater)
---color=hl:$($Flavor.Red),fg:$($Flavor.Text),header:$($Flavor.Red)
---color=info:$($Flavor.Mauve),pointer:$($Flavor.Rosewater),marker:$($Flavor.Rosewater)
---color=fg+:$($Flavor.Text),prompt:$($Flavor.Mauve),hl+:$($Flavor.Red)
---color=border:$($Flavor.Surface2)
+--color=bg+:$($Flavour.Surface0),bg:$($Flavour.Base),spinner:$($Flavour.Rosewater)
+--color=hl:$($Flavour.Red),fg:$($Flavour.Text),header:$($Flavour.Red)
+--color=info:$($Flavour.Mauve),pointer:$($Flavour.Rosewater),marker:$($Flavour.Rosewater)
+--color=fg+:$($Flavour.Text),prompt:$($Flavour.Mauve),hl+:$($Flavour.Red)
+--color=border:$($Flavour.Surface2)
 "@
 
 function .

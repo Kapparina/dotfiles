@@ -26,5 +26,7 @@ if status is-interactive
     echo "Blasting off 🚀 (Starship)"
     starship init fish | source
     enable_transience
+    source "$__fish_config_dir/functions/themeswap.fish"
+    themeswap
 end
 

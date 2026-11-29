@@ -3,6 +3,8 @@ $workDefaultPSModulePath = "C:\Applications\PowerShell_start\Modules"
 $env:PYTHON_PATH = [NullString]
 $env:YAZI_CONFIG_HOME = "$HOME\.config\yazi"
 $env:XDG_CONFIG_HOME = "$HOME\.config"
+$env:BAT_THEME_LIGHT = "Catppuccin Latte"
+$env:BAT_THEME_DARK = "Catppuccin Mocha"
 $documentsPath = [Environment]::GetFolderPath("MyDocuments")
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
 
@@ -120,6 +122,7 @@ if (-not (Test-Path -Path "$catppuccinModulePath"))
 }
 
 Import-Module Catppuccin
+Import-Module Microsoft.PowerShell.Management
 $IsLightMode = (Get-ItemProperty `
     -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' `
     -Name AppsUseLightTheme).AppsUseLightTheme -eq 1

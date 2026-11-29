@@ -1,10 +1,11 @@
-function themeswap --on-variable BAT_THEME
-    # Glow
-    switch "$BAT_THEME"
-        case "$BAT_THEME_LIGHT"
+function themeswap --on-variable fish_terminal_color_theme
+    switch "$fish_terminal_color_theme"
+        case light
+            set -gx BAT_THEME "$BAT_THEME_LIGHT"
             set -gx GLOW_STYLE "$GLOW_THEME_LIGHT"
 
-        case "$BAT_THEME_DARK"
+        case dark
+            set -gx BAT_THEME "$BAT_THEME_DARK"
             set -gx GLOW_STYLE "$GLOW_THEME_DARK"
 
         case '*'
@@ -23,4 +24,6 @@ function themeswap --on-variable BAT_THEME
         -- $file_content)
 
     printf '%s\n' $file_content > ~/.config/yazi/theme.toml
+
+    commandline -f repaint
 end

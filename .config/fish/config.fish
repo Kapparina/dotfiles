@@ -33,20 +33,6 @@ if status is-interactive
     starship init fish | source
     enable_transience
     source "$__fish_config_dir/functions/themeswap.fish"
-    switch (uname -s)
-        case Darwin
-            set -l appearance (defaults read -g AppleInterfaceStyle 2>/dev/null)
-
-            if test "$appearance" = Dark
-                set -gx BAT_THEME "$BAT_THEME_DARK"
-            else
-                set -gx BAT_THEME "$BAT_THEME_LIGHT"
-            end
-
-        case Linux
-            set -gx BAT_THEME "$BAT_THEME_DARK"
-    end
-
     source "$__fish_config_dir/functions/themeswap.fish"
     themeswap
 end

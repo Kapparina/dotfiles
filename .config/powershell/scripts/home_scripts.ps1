@@ -1,4 +1,10 @@
-$powershell_dir = "$dotfiles_dir\powershell"
+[CmdletBinding()]
+param (
+    [Parameter(Mandatory)]
+    [string]$PowerShellDir
+)
+
+$powershell_dir = $PowerShellDir
 $powershell_scripts_dir = "$powershell_dir\scripts"
 $powershell_completions = "$powershell_scripts_dir\completions\"
 

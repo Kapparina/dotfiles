@@ -51,7 +51,7 @@ end
 require('keys').apply_to_config(config)
 require('tab_status').apply_to_config(config)
 
--- Optional smart-splits v3 backend. `setup-plugins.*` installs this Git
+-- Optional smart-splits v3 backend. `plugins/setup-plugins.*` installs this Git
 -- repository under the dotfiles tree, not C:/Applications/WezTerm.
 -- Deliberately do not download software during config evaluation.
 local plugin_dir = wezterm.config_dir .. '/plugins/smart-splits-backend-wezterm'

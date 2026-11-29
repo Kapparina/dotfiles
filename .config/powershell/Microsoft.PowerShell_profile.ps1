@@ -1,6 +1,5 @@
 $currentPSModulePath = $env:PSModulePath
 $workDefaultPSModulePath = "C:\Applications\PowerShell_start\Modules"
-$env:PSModulePath = [NullString]
 $env:PYTHON_PATH = [NullString]
 $env:YAZI_CONFIG_HOME = "$HOME\.config\yazi"
 $env:XDG_CONFIG_HOME = "$HOME\.config"
@@ -40,9 +39,8 @@ $null = Register-ObjectEvent -InputObject $LazyLoadProfile -EventName Invocation
 $env:HOME_PROFILE = $false
 $env:PDM_IGNORE_ACTIVE_VENV = $true
 
-$dotfiles_dir = "$HOME\dotfiles"
-
-$powershell_dir = "$dotfiles_dir\powershell"
+$config_dir = "$HOME\.config"
+$powershell_dir = "$config_dir\powershell"
 $powershell_scripts_dir = "$powershell_dir\scripts"
 
 $env:EDITOR = $env:VISUAL = 'nvim'
@@ -75,7 +73,8 @@ function checkEnvironment
     {
         $env:HOME_PROFILE = $false
         return $true
-    } else
+    }
+    else
     {
         return $false
     }
@@ -86,23 +85,29 @@ function checkEnvironment
 
 # END - Tooling Functions
 
-# Work
-if (checkEnvironment -eq $true)
-{
-    $env:PSModulePath = $workDefaultPSModulePath
-        . "$powershell_scripts_dir\work_scripts.ps1"
+try {
+    $currentEnv = [NullString]
+    $scriptToInvoke = [NullString]
+    if (checkEnvironment -eq $true) # Work
+    {
+        $currentEnv = "Work"
+        $env:PSModulePath = $workDefaultPSModulePath
+        $scriptToInvoke = "$powershell_scripts_dir\work_scripts.ps1"
+    }
+    else # Not work/ AKA Home
+    # if (-not (checkEnvironment))
+    {
+        $currentEnv = "Non-Work"
+        $env:PSModulePath = $currentPSModulePath
+        $scriptToInvoke = "$powershell_scripts_dir\home_scripts.ps1"
+    }
+    . $scriptToInvoke -PowerShellDir $powershell_dir
+}
+catch {
+    Write-Error "Failed to load $currentEnv scripts: $_"
 }
 
-
-# Not work/ AKA Home
-if (-not (checkEnvironment))
-{
-    $env:PSModulePath = $currentPSModulePath
-    Invoke-Expression (& { (zoxide init powershell | Out-String) })
-    . "$powershell_scripts_dir\home_scripts.ps1"
-}
-
-. "$powershell_scripts_dir\general_scripts.ps1"
+. "$powershell_scripts_dir\general_scripts.ps1" -PowerShellDir $powershell_dir
 
 $catppuccinModulePath = "$(($env:PSModulePath -split ";")[0])\Catppuccin"
 if (-not (Test-Path -Path "$catppuccinModulePath"))
@@ -115,8 +120,15 @@ if (-not (Test-Path -Path "$catppuccinModulePath"))
 }
 
 Import-Module Catppuccin
-# $Flavor = $Catppuccin['Latte']
-$Flavor = $Catppuccin['Mocha']
+$IsLightMode = (Get-ItemProperty `
+    -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' `
+    -Name AppsUseLightTheme).AppsUseLightTheme -eq 1
+
+$Flavor = if ($IsLightMode) {
+    $Catppuccin['Latte']
+} else {
+    $Catppuccin['Mocha']
+}
 function prompt {
     $(if (Test-Path variable:/PSDebugContext) { "$($Flavor.Red.Foreground())[DBG]: " }
             else { '' }) + "$($Flavor.Teal.Foreground())PS $($Flavor.Yellow.Foreground())" + $(Get-Location) +
@@ -132,6 +144,8 @@ $PSStyle.Formatting.FormatAccent = $Flavor.Teal.Foreground()
 $PSStyle.Formatting.TableHeader = $Flavor.Rosewater.Foreground()
 $PSStyle.Formatting.Verbose = $Flavor.Yellow.Foreground()
 $PSStyle.Formatting.Warning = $Flavor.Peach.Foreground()
+$PSStyle.FileInfo.Directory = $Flavor.Blue.Foreground() + $PSStyle.Bold
+$PSStyle.FileInfo.SymbolicLink = $Flavor.Teal.Foreground()
 
 $Colors = @{
 # Largely based on the Code Editor style guide

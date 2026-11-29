@@ -1,6 +1,10 @@
 return {
-  "mrjones2014/smart-splits.nvim",
+  "smart-splits-nvim/smart-splits.nvim",
   lazy = false,
+
+  dependencies = {
+    "smart-splits-nvim/backend-wezterm",
+  },
 
   opts = {
     ignored_buftypes = {
@@ -13,46 +17,32 @@ return {
       "NvimTree",
     },
 
-    default_amount = 3,
+    resize = {
+      amount = 3,
 
-    at_edge = "wrap",
-
-    float_win_behavior = "previous",
-
-    move_cursor_same_row = false,
-
-    cursor_follows_swapped_bufs = false,
-
-    resize_mode = {
-      quit_key = "<ESC>",
-
-      resize_keys = {
-        "h",
-        "j",
-        "k",
-        "l",
-      },
-
-      silent = false,
-
-      hooks = {
-        on_enter = nil,
-        on_leave = nil,
+      ignored_events = {
+        "BufEnter",
+        "WinEnter",
       },
     },
 
-    ignored_events = {
-      "BufEnter",
-      "WinEnter",
+    move = {
+      at_edge = "wrap",
+      float = "previous",
+      same_row = false,
     },
 
-    multiplexer_integration = "wezterm",
+    swap = {
+      move_cursor = false,
+    },
 
-    disable_multiplexer_nav_when_zoomed = true,
+    mux = {
+      backend = "smart-splits-backend-wezterm",
+    },
 
-    kitty_password = nil,
-
-    log_level = "info",
+    log = {
+      level = "info",
+    },
   },
 
   keys = {
@@ -122,9 +112,7 @@ return {
 
     {
       "<C-\\>",
-      function()
-        require("smart-splits").move_cursor_previous()
-      end,
+      "<C-w>p",
       desc = "Move to previous split",
     },
 

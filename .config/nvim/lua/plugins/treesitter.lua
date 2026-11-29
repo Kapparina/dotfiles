@@ -1,53 +1,105 @@
 return {
   "nvim-treesitter/nvim-treesitter",
 
+  branch = "main",
   lazy = false,
   build = ":TSUpdate",
 
   dependencies = {
-    "nvim-treesitter/nvim-treesitter-textobjects",
+    {
+      "nvim-treesitter/nvim-treesitter-textobjects",
+      branch = "main",
+    },
     "nvim-treesitter/nvim-treesitter-context",
   },
 
   config = function()
-    require("nvim-treesitter").setup({
-      ensure_installed = {
-        "c",
-        "cpp",
-        "go",
-        "lua",
-        "python",
-        "rust",
-        "tsx",
-        "javascript",
-        "typescript",
-        "vimdoc",
-        "vim",
-        "bash",
-        "query",
-      },
+    local treesitter = require("nvim-treesitter")
 
-      auto_install = true,
-      sync_install = false,
+    treesitter.setup({})
 
-      highlight = {
-        enable = true,
-      },
+    treesitter.install({
+      "c",
+      "cpp",
+      "go",
+      "lua",
+      "python",
+      "rust",
+      "tsx",
+      "javascript",
+      "typescript",
+      "vimdoc",
+      "vim",
+      "bash",
+      "query",
+      "markdown",
+      "markdown_inline",
+    })
 
-      indent = {
-        enable = true,
-      },
+    local installing = {}
 
-      incremental_selection = {
-        enable = true,
+    local function enable_treesitter(buf, lang)
+      if not vim.api.nvim_buf_is_valid(buf) then
+        return
+      end
 
-        keymaps = {
-          init_selection = "<C-Space>",
-          node_incremental = "<C-Space>",
-          scope_incremental = "<C-s>",
-          node_decremental = "<M-Space>",
-        },
-      },
+      vim.treesitter.start(buf, lang)
+
+      if #vim.treesitter.query.get_files(lang, "indents") > 0 then
+        vim.bo[buf].indentexpr =
+          "v:lua.require'nvim-treesitter'.indentexpr()"
+      end
+    end
+
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("TreesitterSetup", {
+        clear = true,
+      }),
+
+      callback = function(event)
+        local lang = vim.treesitter.language.get_lang(
+          vim.bo[event.buf].filetype
+        )
+
+        if not lang then
+          return
+        end
+
+        -- Enable highlighting and indentation.
+        if vim.treesitter.language.add(lang) then
+          enable_treesitter(event.buf, lang)
+          return
+        end
+
+        -- Automatically install missing supported parsers.
+        if installing[lang] then
+          return
+        end
+
+        if not vim.tbl_contains(treesitter.get_available(), lang) then
+          return
+        end
+
+        installing[lang] = true
+
+        treesitter.install({ lang })
+
+        -- Highlighting becomes available when the parser
+        -- finishes installing and the buffer is reopened.
+      end,
+    })
+
+    -- Incremental selection using Neovim's native API.
+    vim.keymap.set({ "n", "x" }, "<C-Space>", function()
+      vim.treesitter.select("parent")
+    end, {
+      desc = "Expand Treesitter selection",
+    })
+
+    vim.keymap.set("x", "<M-Space>", function()
+      vim.treesitter.select("child")
+    end, {
+      desc = "Shrink Treesitter selection",
     })
   end,
 }

@@ -10,9 +10,8 @@ instance was available in the build environment for GUI acceptance testing.
 - `keys.lua`: Ctrl+S leader, panes, tabs, copy/search, editor, resize mode
 - `tab_status.lua`: compact native clock/leader/mode display, replacing `wezterm-bar`
 - `.luarc.json`: Lua language server settings; not loaded by WezTerm
-- `setup-plugins.ps1`, `setup-plugins.sh`: optional local smart-splits installer
 - `plugins/`: local third-party plugin source, next to the configuration
-
+  - `setup-plugins.ps1`, `setup-plugins.sh`: optional local smart-splits installer
 `utils.lua` was removed because OS detection is trivial and the unused table
 helpers did not justify another module.
 
@@ -32,13 +31,13 @@ The optional plugin can be installed into this same tree in one command:
 Windows (PowerShell):
 
 ```powershell
-pwsh -File "$HOME\.config\wezterm\setup-plugins.ps1"
+pwsh -File "$HOME\.config\wezterm\plugins\setup-plugins.ps1"
 ```
 
 macOS:
 
 ```sh
-sh ~/.config/wezterm/setup-plugins.sh
+sh ~/.config/wezterm/plugins/setup-plugins.sh
 ```
 
 A Git checkout is fetched **into your dotfiles tree** only when running the
@@ -63,23 +62,29 @@ that need them. The config does not silently install shells or fonts.
 
 ## Selected keybindings
 
-`Ctrl+S` is the **leader**, and now times out after 1200 ms rather than waiting
-forever. `Leader+\` / `Leader+-` split the pane. `Leader+h/j/k/l` navigates
-panes; `Leader+Shift+h/j/k/l` resizes; `Leader+r` enters resize mode, which
-exits via Escape, Enter, Ctrl+C or after 10 seconds. `Leader+c` creates a tab;
-`Leader+x` closes a pane; `Leader+z` zooms; `Leader+Shift+z` toggles the tab bar.
-
-Copy mode retains the earlier `/` search, `n` next-match and `N` previous-match
+1. `Ctrl+S` is the **leader**, and now times out after 1200 ms rather than waiting
+forever.
+2. `Leader+\` / `Leader+-` split the pane.
+3. `Leader+h/j/k/l` navigates panes.
+4. `Leader+Shift+h/j/k/l` resizes.
+5. `Leader+r` enters resize mode, which exits via Escape, Enter, Ctrl+C or after 10 seconds.
+6. `Leader+c` creates a tab.
+7. `Leader+x` closes a pane.
+8. `Leader+z` zooms.
+9. `Leader+Shift+z` toggles the tab bar.
+10. Copy mode retains the earlier `/` search, `n` next-match and `N` previous-match
 bindings, along with WezTerm’s other default copy-mode keys.
-
-`Ctrl+E` opens the current scrollback in `$EDITOR` or `nvim` in a separate
-window, using `pwsh` on Windows and the configured interactive login shell on
-macOS. The temporary file is deliberately **not deleted after one second**,
-because the editor process starts asynchronously. Standard OS temp cleanup can
-remove these files; or delete them when convenient.
-
-`Ctrl+Shift+R` reloads the configuration; `Ctrl+Shift+L` opens the debug overlay.
-`Ctrl+Shift+P` opens the command palette. `Alt+Enter` toggles fullscreen.
+11. `Ctrl+E` opens the current scrollback in `$EDITOR` or `nvim` in a separate
+window. 
+  - Using `pwsh` on Windows and the configured interactive login shell on
+  macOS. 
+  - The temporary file is deliberately **not deleted after one second**,
+  because the editor process starts asynchronously. Standard OS temp cleanup can
+  remove these files; or delete them when convenient.
+12. `Ctrl+Shift+R` reloads the configuration. 
+13. `Ctrl+Shift+L` opens the debug overlay.
+14. `Ctrl+Shift+P` opens the command palette. 
+15. `Alt+Enter` toggles fullscreen.
 
 ## Smart splits (optional)
 

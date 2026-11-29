@@ -34,7 +34,9 @@ return {
       "query",
       "markdown",
       "markdown_inline",
-      "powershell"
+      "powershell",
+      "json",
+      "yaml",
     })
 
     local installing = {}

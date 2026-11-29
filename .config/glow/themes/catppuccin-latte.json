@@ -19,29 +19,29 @@
     "bold": true
   },
   "h1": {
-    "prefix": "▓▓▓ ",
+    "prefix": "# ",
     "suffix": " ",
     "color": "#d20f39",
     "bold": true
   },
   "h2": {
-    "prefix": "▓▓▓▓ ",
+    "prefix": "## ",
     "color": "#fe640b"
   },
   "h3": {
-    "prefix": "▓▓▓▓▓ ",
+    "prefix": "### ",
     "color": "#df8e1d"
   },
   "h4": {
-    "prefix": "▓▓▓▓▓▓ ",
+    "prefix": "#### ",
     "color": "#40a02b"
   },
   "h5": {
-    "prefix": "▓▓▓▓▓▓▓ ",
+    "prefix": "##### ",
     "color": "#209fb5"
   },
   "h6": {
-    "prefix": "▓▓▓▓▓▓▓▓ ",
+    "prefix": "###### ",
     "color": "#7287fd"
   },
   "text": {},

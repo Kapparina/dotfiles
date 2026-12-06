@@ -34,7 +34,9 @@ return {
     },
 
     init = function()
+        vim.env.PYTHONWARNINGS = "ignore::DeprecationWarning"
         vim.g.disable_rainbow_key_mappings = 1
+        vim.g.rbql_with_headers = 1
         vim.g.disable_rainbow_statusline = 1
         vim.g.disable_rainbow_hover = 0
         vim.g.rainbow_hover_debounce_ms = 200
@@ -48,6 +50,47 @@ return {
     end,
 
     keys = {
+        {
+          "<leader>cr",
+          "<cmd>RbRun<cr>",
+          desc = "CSV: Run query",
+        },
+        {
+          "<leader>cb",
+          function()
+            local result = vim.api.nvim_get_current_buf()
+            local original = vim.b.root_table_buf_number
+
+            if not original or not vim.api.nvim_buf_is_valid(original) then
+              vim.notify("Not an RBQL result buffer", vim.log.levels.WARN)
+              return
+            end
+
+            if vim.bo[original].modified then
+              vim.notify("Original CSV has unsaved changes", vim.log.levels.WARN)
+              return
+            end
+
+            local lines = vim.api.nvim_buf_get_lines(result, 0, -1, false)
+
+            vim.api.nvim_buf_set_lines(original, 0, -1, false, lines)
+
+            local ok, err = pcall(vim.api.nvim_buf_call, original, function()
+              vim.cmd.write()
+            end)
+
+            if not ok then
+              vim.notify(tostring(err), vim.log.levels.ERROR)
+              return
+            end
+
+            vim.api.nvim_buf_delete(result, { force = true })
+            vim.api.nvim_set_current_buf(original)
+
+            vim.notify("CSV changes applied and saved", vim.log.levels.INFO)
+          end,
+          desc = "CSV: Apply and save query results",
+        },
         {
             "<leader>cl",
             "<cmd>CSVLint<cr>",

@@ -1,5 +1,5 @@
 $currentPSModulePath = $env:PSModulePath
-$workDefaultPSModulePath = "C:\Applications\PowerShell_start\Modules"
+$workDefaultPSModulePath = "C:\Applications\PowerShell_start\modules"
 $env:PYTHON_PATH = [NullString]
 $env:YAZI_CONFIG_HOME = "$HOME\.config\yazi"
 $env:XDG_CONFIG_HOME = "$HOME\.config"
@@ -47,6 +47,8 @@ $powershell_dir = "$config_dir\powershell"
 $powershell_scripts_dir = "$powershell_dir\scripts"
 
 $env:EDITOR = $env:VISUAL = 'nvim'
+$env:CC = "gcc"
+$env:CXX = "g++"
 
 function e ([Parameter(Mandatory = $false)][String] $target)
 {
@@ -95,7 +97,7 @@ try {
     {
         $currentEnv = "Work"
         $env:PSModulePath = $workDefaultPSModulePath
-        $scriptToInvoke = "$powershell_scripts_dir\work_scripts.ps1"
+        $scriptToInvoke = "$powershell_scripts_dir\work_setup.ps1"
     }
     else # Not work/ AKA Home
     # if (-not (checkEnvironment))
@@ -223,26 +225,6 @@ function l
     Get-ChildItem $path -Force
     # [System.IO.Directory]::GetFiles($path) -Force
 }
-
-function rbl([Parameter(Mandatory=$true, Position=0)][Object] $MachineNumbers)
-{
-    if ($MachineNumbers.GetType().Equals([Object[]]))
-    {
-        $MachineNumbers = [String]::Join(",", $MachineNumbers)
-    }    
-    & "C:\Users\schneet\OneDrive - Link Group\Documents\PowerShell\Scripts\AutomateBat.ps1" $MachineNumbers
-}
-
-
-function rb([Parameter(Mandatory=$true, Position=0)][Object] $MachineNumbers)
-{
-    if ($MachineNumbers.GetType().Equals([Object[]]))
-    {
-        $MachineNumbers = [String]::Join(",", $MachineNumbers)
-    }    
-    & "C:\Users\schneet\OneDrive - Link Group\Documents\PowerShell\Scripts\RestartVM.ps1" $MachineNumbers
-}
-
 
 Get-ChildItem "$powershell_scripts_dir\completions" | ForEach-Object {
     . $_.FullName

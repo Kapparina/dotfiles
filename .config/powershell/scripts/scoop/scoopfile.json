@@ -3,25 +3,25 @@
         {
             "Name": "main",
             "Source": "https://github.com/ScoopInstaller/Main.git",
-            "Updated": "2026-11-29T11:45:49+11:00",
-            "Manifests": 1730
+            "Updated": "2026-12-06T14:41:41+11:00",
+            "Manifests": 1739
         },
         {
             "Name": "extras",
             "Source": "https://github.com/ScoopInstaller/Extras",
-            "Updated": "2026-11-29T11:46:49+11:00",
-            "Manifests": 2479
+            "Updated": "2026-12-06T13:13:33+11:00",
+            "Manifests": 2480
         },
         {
             "Name": "versions",
             "Source": "https://github.com/ScoopInstaller/Versions",
-            "Updated": "2026-11-29T12:25:28+11:00",
+            "Updated": "2026-12-06T12:48:06+11:00",
             "Manifests": 651
         },
         {
             "Name": "frostming",
             "Source": "https://github.com/frostming/scoop-frostming.git",
-            "Updated": "2026-11-05T17:47:41+11:00",
+            "Updated": "2026-11-30T20:02:35+11:00",
             "Manifests": 1
         }
     ],
@@ -66,6 +66,13 @@
             "Version": "4.4.5",
             "Source": "main",
             "Updated": "2026-11-08T11:14:16.634303+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "csvlens",
+            "Version": "0.15.1",
+            "Source": "main",
+            "Updated": "2026-12-06T14:56:46.5430524+11:00",
             "Info": ""
         },
         {

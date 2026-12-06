@@ -23,8 +23,6 @@ return {
         "RainbowDelimQuoted",
         "RainbowMultiDelim",
         "NoRainbowDelim",
-        "RainbowAlign",
-        "RainbowShrink",
         "RainbowComment",
         "RainbowCommentMulti",
         "NoRainbowComment",
@@ -50,18 +48,6 @@ return {
     end,
 
     keys = {
-        {
-            "<leader>ca",
-            "<cmd>RainbowAlign<cr>",
-            desc = "CSV: Align columns",
-            ft = filetypes,
-        },
-        {
-            "<leader>cs",
-            "<cmd>RainbowShrink<cr>",
-            desc = "CSV: Shrink columns",
-            ft = filetypes,
-        },
         {
             "<leader>cl",
             "<cmd>CSVLint<cr>",

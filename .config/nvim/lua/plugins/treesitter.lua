@@ -41,6 +41,16 @@ return {
 
     local installing = {}
 
+    local rainbow_filetypes = {
+      csv = true,
+      tsv = true,
+      csv_semicolon = true,
+      csv_whitespace = true,
+      csv_pipe = true,
+      rfc_csv = true,
+      rfc_semicolon = true,
+    }
+
     local function enable_treesitter(buf, lang)
       if not vim.api.nvim_buf_is_valid(buf) then
         return
@@ -60,9 +70,16 @@ return {
       }),
 
       callback = function(event)
-        local lang = vim.treesitter.language.get_lang(
-          vim.bo[event.buf].filetype
-        )
+        local ft = vim.bo[event.buf].filetype
+
+        -- Leave Rainbow CSV responsible for highlighting.
+        if rainbow_filetypes[ft] then
+          vim.treesitter.stop(event.buf)
+          vim.bo[event.buf].syntax = ft
+          return
+        end
+
+        local lang = vim.treesitter.language.get_lang(ft)
 
         if not lang then
           return

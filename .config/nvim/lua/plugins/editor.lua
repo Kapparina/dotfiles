@@ -35,7 +35,11 @@ return {
 
   {
     "folke/which-key.nvim",
-    opts = {},
+    opts = {
+      spec = {
+        { "<leader>c", group = "CSV" },
+      },
+    },
   },
 
   {

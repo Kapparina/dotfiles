@@ -1,312 +1,281 @@
 {
-    "config": {
-        "scoop_branch": "master",
-        "scoop_repo": "https://github.com/ScoopInstaller/Scoop"
-    },
     "buckets": [
         {
             "Name": "main",
             "Source": "https://github.com/ScoopInstaller/Main.git",
-            "Updated": "2026-12-02T07:30:20+11:00",
-            "Manifests": 1732
+            "Updated": "2026-11-29T11:45:49+11:00",
+            "Manifests": 1730
         },
         {
             "Name": "extras",
             "Source": "https://github.com/ScoopInstaller/Extras",
-            "Updated": "2026-12-02T09:23:00+11:00",
+            "Updated": "2026-11-29T11:46:49+11:00",
             "Manifests": 2479
         },
         {
             "Name": "versions",
             "Source": "https://github.com/ScoopInstaller/Versions",
-            "Updated": "2026-12-02T10:51:55+11:00",
+            "Updated": "2026-11-29T12:25:28+11:00",
             "Manifests": 651
-        },
-        {
-            "Name": "sysinternals",
-            "Source": "https://github.com/niheaven/scoop-sysinternals",
-            "Updated": "2026-11-18T20:49:15+11:00",
-            "Manifests": 76
         },
         {
             "Name": "frostming",
             "Source": "https://github.com/frostming/scoop-frostming.git",
-            "Updated": "2026-11-30T20:02:35+11:00",
+            "Updated": "2026-11-05T17:47:41+11:00",
             "Manifests": 1
         }
     ],
     "apps": [
         {
             "Name": "7zip",
-            "Version": "26.01",
+            "Version": "26.06",
             "Source": "main",
-            "Updated": "2026-06-01T11:39:12.7410413+10:00",
+            "Updated": "2026-11-08T11:13:28.3023926+11:00",
             "Info": ""
         },
         {
-            "Name": "azure-cli",
-            "Version": "2.86.0",
+            "Name": "adb",
+            "Version": "37.0.1",
             "Source": "main",
-            "Updated": "2026-06-01T11:40:30.2732163+10:00",
+            "Updated": "2026-10-25T15:48:23.9327565+11:00",
             "Info": ""
         },
         {
             "Name": "bat",
             "Version": "0.26.1",
             "Source": "main",
-            "Updated": "2026-01-12T09:50:20.3476836+11:00",
+            "Updated": "2025-12-11T21:33:38.2807449+11:00",
             "Info": ""
         },
         {
-            "Name": "broot",
-            "Version": "1.56.4",
+            "Name": "binaryen",
+            "Version": "133",
             "Source": "main",
-            "Updated": "2026-06-01T11:40:39.332592+10:00",
+            "Updated": "2026-11-08T11:13:44.7661633+11:00",
             "Info": ""
         },
         {
-            "Name": "btop",
+            "Name": "btop-lhm",
             "Version": "1.0.5",
             "Source": "main",
-            "Updated": "2026-01-12T09:50:40.179532+11:00",
-            "Info": ""
-        },
-        {
-            "Name": "cacert",
-            "Version": "2026-05-14",
-            "Source": "main",
-            "Updated": "2026-06-01T11:40:41.3995161+10:00",
+            "Updated": "2025-12-11T21:34:17.4250154+11:00",
             "Info": ""
         },
         {
             "Name": "cmake",
-            "Version": "4.3.3",
+            "Version": "4.4.5",
             "Source": "main",
-            "Updated": "2026-06-01T11:42:33.1469922+10:00",
+            "Updated": "2026-11-08T11:14:16.634303+11:00",
             "Info": ""
         },
         {
             "Name": "dark",
             "Version": "3.14.1",
             "Source": "main",
-            "Updated": "2025-06-24T11:50:34.3778621+10:00",
+            "Updated": "2025-09-01T17:30:46.3669131+10:00",
             "Info": ""
         },
         {
             "Name": "dust",
-            "Version": "1.2.4",
+            "Version": "1.2.7",
             "Source": "main",
-            "Updated": "2026-01-12T09:53:02.7979706+11:00",
+            "Updated": "2026-11-08T11:14:17.5648347+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "fancontrol",
+            "Version": "285",
+            "Source": "extras",
+            "Updated": "2026-11-08T11:14:19.030965+11:00",
             "Info": ""
         },
         {
             "Name": "fd",
-            "Version": "10.4.2",
+            "Version": "10.5.2",
             "Source": "main",
-            "Updated": "2026-03-20T12:24:54.3818216+11:00",
+            "Updated": "2026-11-08T11:14:19.7914187+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "ffmpeg",
+            "Version": "9.0.2",
+            "Source": "main",
+            "Updated": "2026-11-08T11:14:35.8683718+11:00",
             "Info": ""
         },
         {
             "Name": "fzf",
-            "Version": "0.73.1",
+            "Version": "0.75.0",
             "Source": "main",
-            "Updated": "2026-06-01T11:42:35.2327084+10:00",
+            "Updated": "2026-11-08T11:14:41.2626088+11:00",
             "Info": ""
         },
         {
             "Name": "gcc",
             "Version": "15.2.0",
             "Source": "main",
-            "Updated": "2026-01-12T09:54:14.3064602+11:00",
+            "Updated": "2026-03-25T10:04:06.8020532+11:00",
             "Info": ""
         },
         {
             "Name": "gh",
-            "Version": "2.93.0",
+            "Version": "2.103.3",
             "Source": "main",
-            "Updated": "2026-06-01T11:42:38.7530833+10:00",
+            "Updated": "2026-11-08T11:14:42.8964867+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "glow",
+            "Version": "3.0.0",
+            "Source": "main",
+            "Updated": "2026-11-29T14:12:01.246124+11:00",
             "Info": ""
         },
         {
             "Name": "go",
-            "Version": "1.26.3",
+            "Version": "1.27.3",
             "Source": "main",
-            "Updated": "2026-06-01T11:45:42.8598098+10:00",
+            "Updated": "2026-11-08T11:15:40.640764+11:00",
             "Info": ""
         },
         {
-            "Name": "gradle",
-            "Version": "9.5.1",
+            "Name": "imagemagick",
+            "Version": "7.1.2-35",
             "Source": "main",
-            "Updated": "2026-06-01T11:52:38.096846+10:00",
+            "Updated": "2026-11-08T11:15:45.9718098+11:00",
             "Info": ""
         },
         {
             "Name": "innounp",
-            "Version": "2.67.9",
+            "Version": "2.71.3",
             "Source": "main",
-            "Updated": "2026-06-01T11:52:40.7190042+10:00",
+            "Updated": "2026-11-08T11:15:47.3989596+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "jq",
+            "Version": "1.8.2",
+            "Source": "main",
+            "Updated": "2026-11-08T11:15:47.9282521+11:00",
             "Info": ""
         },
         {
             "Name": "lazygit",
-            "Version": "0.62.1",
+            "Version": "0.66.2",
             "Source": "extras",
-            "Updated": "2026-06-01T11:52:43.8144869+10:00",
-            "Info": ""
-        },
-        {
-            "Name": "llvm",
-            "Version": "22.1.6",
-            "Source": "main",
-            "Updated": "2026-06-01T11:53:52.2781801+10:00",
-            "Info": ""
-        },
-        {
-            "Name": "lua",
-            "Version": "5.4.8-1",
-            "Source": "main",
-            "Updated": "2025-09-01T09:17:28.807719+10:00",
-            "Info": ""
-        },
-        {
-            "Name": "luarocks",
-            "Version": "3.13.0",
-            "Source": "main",
-            "Updated": "2026-01-12T10:00:07.576181+11:00",
-            "Info": ""
-        },
-        {
-            "Name": "make",
-            "Version": "4.4.1",
-            "Source": "main",
-            "Updated": "2023-10-16T11:57:46.927958+11:00",
-            "Info": ""
-        },
-        {
-            "Name": "mkcert",
-            "Version": "1.4.4",
-            "Source": "extras",
-            "Updated": "2024-07-23T20:38:55.19744+10:00",
+            "Updated": "2026-11-08T11:15:48.7992035+11:00",
             "Info": ""
         },
         {
             "Name": "neovim",
-            "Version": "0.12.2",
+            "Version": "0.12.6",
             "Source": "main",
-            "Updated": "2026-06-01T11:54:20.3713772+10:00",
+            "Updated": "2026-11-08T11:15:56.6685261+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "nmap",
+            "Version": "7.993",
+            "Source": "main",
+            "Updated": "2026-11-08T11:16:06.7838218+11:00",
             "Info": ""
         },
         {
             "Name": "nodejs",
-            "Version": "26.2.0",
+            "Version": "26.13.0",
             "Source": "main",
-            "Updated": "2026-06-01T11:54:58.8308291+10:00",
-            "Info": ""
-        },
-        {
-            "Name": "openssh",
-            "Version": "10.0.0.0p2",
-            "Source": "main",
-            "Updated": "2026-04-10T15:15:05.6952055+10:00",
-            "Info": ""
-        },
-        {
-            "Name": "openssl",
-            "Version": "4.0.0",
-            "Source": "main",
-            "Updated": "2026-06-01T11:57:49.8665629+10:00",
+            "Updated": "2026-11-08T11:16:16.1244595+11:00",
             "Info": ""
         },
         {
             "Name": "pdm",
-            "Version": "2.26.9",
+            "Version": "2.29.6",
             "Source": "frostming",
-            "Updated": "2026-06-01T11:58:22.4089348+10:00",
+            "Updated": "2026-11-08T11:16:48.4545524+11:00",
             "Info": ""
         },
         {
-            "Name": "posh-git",
-            "Version": "1.1.0",
+            "Name": "pipx",
+            "Version": "1.18.16",
+            "Source": "main",
+            "Updated": "2026-11-08T11:16:49.1654277+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "poppler",
+            "Version": "26.09.0-0",
+            "Source": "main",
+            "Updated": "2026-11-08T11:16:53.9956779+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "postman",
+            "Version": "12.35.5",
             "Source": "extras",
-            "Updated": "2025-12-19T13:56:52.200721+11:00",
+            "Updated": "2026-11-08T11:17:24.2437726+11:00",
             "Info": ""
         },
         {
             "Name": "python",
             "Version": "3.15.2",
             "Source": "main",
-            "Updated": "2026-12-02T13:42:53.4812792+11:00",
+            "Updated": "2026-11-08T11:17:58.3527265+11:00",
+            "Info": ""
+        },
+        {
+            "Name": "resvg",
+            "Version": "0.49.0",
+            "Source": "main",
+            "Updated": "2026-11-08T11:17:59.1831328+11:00",
             "Info": ""
         },
         {
             "Name": "ripgrep",
-            "Version": "15.1.0",
+            "Version": "15.2.0",
             "Source": "main",
-            "Updated": "2026-01-12T10:04:56.6028066+11:00",
+            "Updated": "2026-11-08T11:18:00.1021448+11:00",
             "Info": ""
         },
         {
-            "Name": "starship",
-            "Version": "1.25.1",
+            "Name": "sqlite",
+            "Version": "3.54.1",
             "Source": "main",
-            "Updated": "2026-06-01T11:59:58.47823+10:00",
+            "Updated": "2026-11-08T11:18:03.9927531+11:00",
             "Info": ""
         },
         {
-            "Name": "sysinternals-suite",
-            "Version": "2026.05.07",
-            "Source": "sysinternals",
-            "Updated": "2026-06-01T12:00:39.9809257+10:00",
-            "Info": ""
-        },
-        {
-            "Name": "tree-sitter",
-            "Version": "0.27.2",
+            "Name": "tinygo",
+            "Version": "0.44.0",
             "Source": "main",
-            "Updated": "2026-12-02T11:36:21.3391723+11:00",
+            "Updated": "2026-11-08T11:19:11.0721568+11:00",
             "Info": ""
         },
         {
             "Name": "vcredist2022",
-            "Version": "14.51.36231.0",
+            "Version": "14.51.36247.0",
             "Source": "extras",
-            "Updated": "2026-06-01T12:01:22.668025+10:00",
+            "Updated": "2026-11-08T11:19:32.4048415+11:00",
             "Info": ""
         },
         {
             "Name": "wezterm-nightly",
-            "Version": "nightly-20261202",
+            "Version": "nightly-20261108",
             "Source": "versions",
-            "Updated": "2026-12-02T11:31:08.3770283+11:00",
-            "Info": ""
-        },
-        {
-            "Name": "wget",
-            "Version": "1.21.4",
-            "Source": "main",
-            "Updated": "2024-09-11T20:28:09.0278476+10:00",
-            "Info": ""
-        },
-        {
-            "Name": "windows-terminal",
-            "Version": "1.24.11321.0",
-            "Source": "extras",
-            "Updated": "2026-06-01T12:01:31.3368507+10:00",
+            "Updated": "2026-11-08T13:01:57.8584549+11:00",
             "Info": ""
         },
         {
             "Name": "yazi",
-            "Version": "26.5.6",
+            "Version": "26.9.1",
             "Source": "main",
-            "Updated": "2026-06-01T12:01:36.7718174+10:00",
+            "Updated": "2026-11-08T11:19:34.3224528+11:00",
             "Info": ""
         },
         {
             "Name": "zoxide",
-            "Version": "0.9.9",
+            "Version": "0.10.0",
             "Source": "main",
-            "Updated": "2026-02-09T09:32:09.3160543+11:00",
+            "Updated": "2026-11-08T11:19:35.0593806+11:00",
             "Info": ""
         }
     ]

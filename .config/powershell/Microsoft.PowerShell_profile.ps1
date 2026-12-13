@@ -46,6 +46,8 @@ $config_dir = "$HOME\.config"
 $powershell_dir = "$config_dir\powershell"
 $powershell_scripts_dir = "$powershell_dir\scripts"
 
+& (Join-Path $powershell_scripts_dir "set_xdg_config_home.ps1")
+
 $env:EDITOR = $env:VISUAL = 'nvim'
 $env:CC = "gcc"
 $env:CXX = "g++"

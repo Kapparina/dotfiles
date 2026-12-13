@@ -1,0 +1,105 @@
+" Tridactyl / Neovim workflow
+" Overlay: no sanitise, no browser preference changes, no reset of all settings.
+" Source with :source or copy file contents and :source --clipboard.
+" Full-line comments only; no inline comments.
+
+" --- Editor options ---------------------------------------------------------
+set modeindicator true
+set incsearch true
+set findcase sensitive
+set findhighlighttimeout 0
+set findresults -1
+set yankto clipboard
+set putfrom clipboard
+set hintuppercase false
+set historysort recent
+set bmarkopen true
+set tabsort default
+
+" --- Telescope: find existing resources -------------------------------------
+" Current-window buffers and all-window buffer list.
+bind <Space>fb fillcmdline tab
+bind <Space>fB fillcmdline taball
+" History and bookmarks share the built-in URL completion provider.
+bind <Space>fr fillcmdline open
+
+" --- Telescope: search -------------------------------------------------------
+bind <Space>/ fillcmdline find
+bind <Space>sg fillcmdline find
+bind <Space>sf fillcmdline tabopen
+bind <Space>sh fillcmdline apropos
+bind <Space>ss fillcmdline_notrail
+" Approximate resume: open command line, then Up for previous command.
+bind <Space>sr fillcmdline_notrail
+bind --mode=visual <Space>sw composite js tri.dom.getSelection().toString() | fillcmdline find
+
+" --- netrw / Yazi / LSP document symbols -------------------------------------
+bind <Space>e fillcmdline bmarks
+" Parent URL, not a filesystem explorer.
+bind <Space>- urlparent
+bind <Space>ds fillcmdline goto
+
+" --- Normal/visual search ----------------------------------------------------
+" Tridactyl find is required for these mappings.
+bind / fillcmdline find
+bind ? fillcmdline find -?
+bind n findnext
+bind N findnext -1
+bind <Enter> nohlsearch
+bind --mode=visual <Enter> nohlsearch
+
+" --- Clipboard --------------------------------------------------------------
+bind <Space>y clipboard yank
+bind <Space>Y clipboard yanktitle
+bind <Space>P clipboard tabopen
+bind --mode=visual <Space>y composite js tri.dom.getSelection().toString() | clipboard yank
+bind --mode=visual <Space>Y composite js tri.dom.getSelection().toString() | clipboard yank
+
+" --- Smart splits / tabs -----------------------------------------------------
+" Ctrl-backslash: previously active tab, not previous physical split.
+bind <C-\> tab #
+bind <Space><Space>h tabmove -1
+bind <Space><Space>l tabmove +1
+" The first version assigned Space+h/l to tab cycling. Remove those aliases
+" so the h/l leader namespaces remain available for your existing conventions.
+reset <Space>h
+reset <Space>l
+" Safe default tab navigation: J/K, gt/gT.
+" Uncomment after verifying :help splitnext and removing Firefox shortcut conflicts.
+bind <C-h> splitnext
+bind <C-l> splitnext
+" Alt+hjkl and double-leader j/k are deliberately not repurposed.
+
+" --- Tree-sitter approximation ----------------------------------------------
+" Expand existing visual selection to its containing DOM element.
+" Repeating expands to a parent if the entire element is already selected.
+bind --mode=visual <C-Space> js (() => { const s = tri.dom.getSelection(); if (!s.rangeCount) return; const r = s.getRangeAt(0); let e = r.commonAncestorContainer; if (e.nodeType !== 1) e = e.parentElement; if (!e) return; if (r.startContainer === e && r.startOffset === 0 && r.endContainer === e && r.endOffset === e.childNodes.length) e = e.parentElement; if (!e) return; const next = e.ownerDocument.createRange(); next.selectNodeContents(e); s.removeAllRanges(); s.addRange(next); })()
+" Alt+Space is not mapped: native window menu on Windows; no built-in shrink.
+
+" --- Undo and help ----------------------------------------------------------
+bind <Space>u undo
+bind <Space>? fillcmdline bind
+bind <F1> help
+
+" --- External editor --------------------------------------------------------
+" Ctrl+i is Tridactyl's default external editor binding in insert/input mode.
+" Requires native messenger and a foreground editor process.
+bind --mode=insert <C-i> editor
+bind --mode=input <C-i> editor
+" Platform-specific external editor
+jsb browser.runtime.getPlatformInfo().then(({os}) => tri.config.set("editorcmd", ({win: 'wezterm-gui.exe start --always-new-process -- nvim "%f"', mac: 'wezterm start --always-new-process -- nvim "%f"', linux: 'wezterm start --always-new-process -- nvim "%f"'})[os] || "auto"))
+
+" --- Catppuccin -------------------------------------------------------------
+" Themes are downloaded on first use; subsequent loads reuse cached CSS.
+" Theme setup is intentionally separate from keybindings so an offline
+" first-run download failure does not prevent the mappings above from loading.
+bind <Space>tm colourscheme --url https://raw.githubusercontent.com/devnullvoid/tridactyl/main/themes/catppuccin-mocha.css catppuccin-mocha
+bind <Space>tl colourscheme --url https://raw.githubusercontent.com/devnullvoid/tridactyl/main/themes/catppuccin-latte.css catppuccin-latte
+bind <Space>ta colourscheme auto
+" Run Space tm or Space tl once to install and select the desired flavour.
+" No automatic Mocha/Latte switching is implemented.
+
+" --- Browser Mode -----------------------------------------------------------
+bind --mode=browser <C-h> tabprev
+bind --mode=browser <C-l> tabnext
+bind --mode=browser <C-6> tab #

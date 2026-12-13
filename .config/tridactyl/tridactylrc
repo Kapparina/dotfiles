@@ -65,7 +65,7 @@ bind <Space><Space>l tabmove +1
 reset <Space>h
 reset <Space>l
 " Safe default tab navigation: J/K, gt/gT.
-" Uncomment after verifying :help splitnext and removing Firefox shortcut conflicts.
+alias splitnext jsb browser.tabs.query({currentWindow: true}).then(tabs => { const id = tabs.find(t => t.active)?.splitViewId; if (id === undefined || id < 0) return; const next = tabs.find(t => !t.active && t.splitViewId === id); if (next) return browser.tabs.update(next.id, {active: true}); })
 bind <C-h> splitnext
 bind <C-l> splitnext
 " Alt+hjkl and double-leader j/k are deliberately not repurposed.
@@ -100,6 +100,6 @@ bind <Space>ta colourscheme auto
 " No automatic Mocha/Latte switching is implemented.
 
 " --- Browser Mode -----------------------------------------------------------
-bind --mode=browser <C-h> tabprev
-bind --mode=browser <C-l> tabnext
+bind --mode=browser <A-j> tabprev
+bind --mode=browser <A-k> tabnext
 bind --mode=browser <C-6> tab #
